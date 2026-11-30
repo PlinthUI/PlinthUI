@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test:search": "tsx scripts/search-test.ts",
     "thumbs": "tsx scripts/make-thumbs.ts",
-    "audit": "tsx scripts/audit.ts"
+    "audit": "tsx scripts/audit.ts",
+    "prompts": "tsx scripts/make-prompts.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
