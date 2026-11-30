@@ -35,6 +35,8 @@ npm run test:search  # search acceptance test
 npm run build && npm start
 ```
 
+Card images in `public/thumbs/` are real screenshots, one per theme. Regenerate them after adding or changing a component: `npm run build && npm start`, then in another terminal `npm run thumbs` (use `-- --only=slug,slug` for a few, `-- --force` to redo). Needs Chrome or Edge installed. Entries without an image fall back to a live preview.
+
 Requires Node 20 or newer. Next.js 15, Tailwind CSS v4, TypeScript strict.
 
 ## How the data layer works

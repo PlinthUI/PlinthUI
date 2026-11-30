@@ -1,10 +1,12 @@
 import Link from "next/link"
 import { SearchX } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { SiteChrome } from "@/components/plinth/site-chrome"
 import { cn } from "@/lib/utils"
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <div className="mx-auto grid min-h-[60dvh] max-w-xl place-items-center px-4 py-16 text-center">
       <div>
         <SearchX className="mx-auto size-9 text-muted-foreground" aria-hidden />
@@ -20,5 +22,6 @@ export default function NotFound() {
         </div>
       </div>
     </div>
+    </SiteChrome>
   )
 }

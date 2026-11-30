@@ -92,6 +92,9 @@ export function scoreEntry(e: EntryCard, query: string): number {
     total += best
   }
   if (matchedTokens === 0) return 0
+  // A title that starts with a search word is a better answer than one that only contains it.
+  const firstTitle = tokenize(e.title).map(stem)[0]
+  if (firstTitle && qTokens.some((t) => stem(t) === firstTitle)) total += 1.5
   // reward covering more of the query, lightly reward popularity
   const coverage = matchedTokens / qTokens.length
   return total * (0.5 + coverage) + e.popularity / 1000
