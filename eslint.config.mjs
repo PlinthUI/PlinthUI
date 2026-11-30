@@ -28,6 +28,11 @@ const eslintConfig = [
       "components/motion/**",
       "animata/**",
       "components/shapes/**",
+      // Vendored MIT components from Magic UI, Origin UI, UI Layouts and Fancy Components, kept as published.
+      "magicui/**",
+      "originui/**",
+      "uilayouts/**",
+      "fancy/**",
     ],
   },
 ];

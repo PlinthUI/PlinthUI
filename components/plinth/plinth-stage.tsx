@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState } from "react"
 import { previewRegistry } from "@/previews/registry"
 import { cn } from "@/lib/utils"
+import { FRAME_IDS } from "@/previews/frame-ids"
+import { FrameCard, FrameDetail } from "./frame-stage"
 import { PreviewBoundary } from "./preview-boundary"
+import { STAGE_WIDTHS, type StageWidth } from "./stage-widths"
+import { ThumbCard } from "./thumb-card"
 import { useInView } from "./use-in-view"
 
-export type StageWidth = "mobile" | "tablet" | "full"
-export const STAGE_WIDTHS: Record<StageWidth, { label: string; px: number | null }> = {
-  mobile: { label: "375", px: 375 },
-  tablet: { label: "768", px: 768 },
-  full: { label: "Full", px: null },
-}
+export { STAGE_WIDTHS }
+export type { StageWidth }
 
 type Props = {
   previewId: string
@@ -34,11 +34,20 @@ function Missing({ id }: { id: string }) {
  */
 export function PlinthStage({ previewId, variant, mode = "detail", width = "full", kind = "component", plaque, className }: Props) {
   const Preview = previewRegistry[previewId]
+  const framed = FRAME_IDS.has(previewId)
   return (
     <figure className={cn("plinth", className)}>
       <div className="plinth-stage">
         {mode === "card" ? (
-          <CardStage kind={kind}><PreviewBoundary id={previewId}>{Preview ? <Preview variant={variant} /> : <Missing id={previewId} />}</PreviewBoundary></CardStage>
+          <ThumbCard id={previewId}>
+            {framed ? (
+              <FrameCard id={previewId} title={previewId} />
+            ) : (
+              <CardStage kind={kind}><PreviewBoundary id={previewId}>{Preview ? <Preview variant={variant} /> : <Missing id={previewId} />}</PreviewBoundary></CardStage>
+            )}
+          </ThumbCard>
+        ) : framed ? (
+          <FrameDetail id={previewId} title={previewId} width={width} />
         ) : (
           <DetailStage width={width}><PreviewBoundary id={previewId}>{Preview ? <Preview variant={variant} /> : <Missing id={previewId} />}</PreviewBoundary></DetailStage>
         )}

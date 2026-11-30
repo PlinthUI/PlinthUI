@@ -19,6 +19,8 @@ type Def = {
   popularity: number
   files?: { path: string; language: string }[]
   sourceUrl?: string
+  /** Name used by the source's own CLI when it differs from the slug */
+  installName?: string
   attribution?: string
   created: string
   updated: string
@@ -47,7 +49,7 @@ export function entry(d: Def): ComponentEntry {
     dependencies: allDeps,
     install: redistributable
       ? {
-          cli: `npx shadcn@latest add @${d.source}/${d.slug}`,
+          cli: `npx shadcn@latest add @${d.source}/${d.installName ?? d.slug}`,
           manual: deps.length ? [`npm install ${deps.join(" ")}`] : [],
         }
       : {},

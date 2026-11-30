@@ -3,6 +3,10 @@ import { entry } from "./define"
 import { PIN_ENTRIES } from "./pin-ui"
 import { MP_ENTRIES } from "./motion-primitives"
 import { ANIMATA_ENTRIES } from "./animata"
+import { MAGIC_UI_ENTRIES } from "./magic-ui"
+import { ORIGIN_UI_ENTRIES } from "./origin-ui"
+import { LANDING_ENTRIES } from "./landing"
+import { applyTaxonomy } from "../taxonomy"
 
 /**
  * Add entries here, built with entry() from ./define. Parsed once so a
@@ -542,4 +546,6 @@ const DRAFTS: unknown[] = [
   }),
 ]
 
-export const ENTRIES: ComponentEntry[] = [...PIN_ENTRIES, ...MP_ENTRIES, ...ANIMATA_ENTRIES, ...DRAFTS].map((e) => ComponentEntrySchema.parse(e))
+export const ENTRIES: ComponentEntry[] = applyTaxonomy(
+  [...PIN_ENTRIES, ...MP_ENTRIES, ...ANIMATA_ENTRIES, ...MAGIC_UI_ENTRIES, ...ORIGIN_UI_ENTRIES, ...LANDING_ENTRIES, ...DRAFTS].map((e) => ComponentEntrySchema.parse(e))
+)
